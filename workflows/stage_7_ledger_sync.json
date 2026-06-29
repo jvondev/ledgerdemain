@@ -1,6 +1,6 @@
 {
   "id": "WF_STAGE_7",
-  "name": "Stage 7: Ledger Sync",
+  "name": "Ledgerdemain Stage 7: Ledger Sync",
   "nodes": [
     {
       "parameters": {},
@@ -8,7 +8,10 @@
       "name": "Execute Workflow Trigger",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1,
-      "position": [0, 0]
+      "position": [
+        0,
+        0
+      ]
     },
     {
       "parameters": {
@@ -18,7 +21,10 @@
       "name": "Payload Builder",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [200, 0]
+      "position": [
+        200,
+        0
+      ]
     },
     {
       "parameters": {
@@ -29,7 +35,10 @@
       "name": "Loop Providers",
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
-      "position": [400, 0]
+      "position": [
+        400,
+        0
+      ]
     },
     {
       "parameters": {
@@ -57,7 +66,10 @@
       "name": "Switch Router",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 2,
-      "position": [600, 0]
+      "position": [
+        600,
+        0
+      ]
     },
     {
       "parameters": {
@@ -70,7 +82,10 @@
       "name": "Xero (Native)",
       "type": "n8n-nodes-base.xero",
       "typeVersion": 1,
-      "position": [800, -200],
+      "position": [
+        800,
+        -200
+      ],
       "continueOnFail": true
     },
     {
@@ -83,7 +98,10 @@
       "name": "QuickBooks (Native)",
       "type": "n8n-nodes-base.quickBooksOnline",
       "typeVersion": 1,
-      "position": [800, 0],
+      "position": [
+        800,
+        0
+      ],
       "continueOnFail": true
     },
     {
@@ -97,7 +115,10 @@
       "name": "NetSuite (HTTP)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.1,
-      "position": [800, 200],
+      "position": [
+        800,
+        200
+      ],
       "continueOnFail": true
     },
     {
@@ -106,7 +127,10 @@
       "name": "Merge",
       "type": "n8n-nodes-base.merge",
       "typeVersion": 2.1,
-      "position": [1000, 0]
+      "position": [
+        1000,
+        0
+      ]
     },
     {
       "parameters": {
@@ -116,7 +140,10 @@
       "name": "Response Normalizer",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1200, 0]
+      "position": [
+        1200,
+        0
+      ]
     },
     {
       "parameters": {
@@ -137,7 +164,10 @@
       "name": "Return",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3,
-      "position": [1400, 0]
+      "position": [
+        1400,
+        0
+      ]
     }
   ],
   "connections": {
@@ -264,5 +294,19 @@
   },
   "settings": {
     "executionOrder": "v1"
-  }
+  },
+  "tags": [
+    {
+      "createdAt": "2026-06-29T16:05:28.801Z",
+      "updatedAt": "2026-06-29T16:05:28.801Z",
+      "id": "tag_ledgerdemain",
+      "name": "Ledgerdemain"
+    },
+    {
+      "createdAt": "2026-06-29T16:05:28.801Z",
+      "updatedAt": "2026-06-29T16:05:28.801Z",
+      "id": "tag_jvon_dev",
+      "name": "By JVON DEV"
+    }
+  ]
 }

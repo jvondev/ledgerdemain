@@ -1,0 +1,533 @@
+{
+  "id": "WF_MASTER_ORCHESTRATOR",
+  "name": "Ledgerdemain App",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## 📝 AVAILABLE PROVIDERS\n**Ingestion:** gmail, outlook, mailgun\n**Extraction:** openai, anthropic\n**Fraud:** middesk\n**HITL:** slack\n**E-signature:** docusign\n**Payments:** stripe\n**Ledger:** xero, quickbooks\n\n*Copy and paste the exact spelling into the Global Config node below.*",
+        "height": 260,
+        "width": 300,
+        "color": 5
+      },
+      "id": "sticky-1",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        150,
+        -300
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "trigger-1",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "config.enable_fraud_check",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "2",
+              "name": "config.enable_hitl",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "3",
+              "name": "config.enable_esignature",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "4",
+              "name": "config.enable_payments",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "5",
+              "name": "config.providers.ingestion",
+              "value": "gmail",
+              "type": "string"
+            },
+            {
+              "id": "6",
+              "name": "config.providers.extraction",
+              "value": "openai",
+              "type": "string"
+            },
+            {
+              "id": "7",
+              "name": "config.providers.fraud",
+              "value": "middesk",
+              "type": "string"
+            },
+            {
+              "id": "8",
+              "name": "config.providers.hitl",
+              "value": "slack",
+              "type": "string"
+            },
+            {
+              "id": "9",
+              "name": "config.providers.esignature",
+              "value": "docusign",
+              "type": "string"
+            },
+            {
+              "id": "10",
+              "name": "config.providers.payments",
+              "value": "stripe",
+              "type": "string"
+            },
+            {
+              "id": "11",
+              "name": "config.providers.ledger",
+              "value": "xero",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "config-1",
+      "name": "Global Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "batchSize": 10,
+        "options": {}
+      },
+      "id": "batch-1",
+      "name": "Split In Batches",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        400,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": "WF_STAGE_1",
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "ingestion-1",
+      "name": "Stage 1: Ingestion",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        600,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": "WF_STAGE_2",
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "extraction-1",
+      "name": "Stage 2: Extraction",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        800,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.confidence_score >= 0.85 }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "confidence-check",
+      "name": "High Confidence?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        1000,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.config.enable_fraud_check }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "fraud-bypass",
+      "name": "Enable Fraud?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": "WF_STAGE_3",
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "fraud-1",
+      "name": "Stage 3: Fraud & Compliance",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        1400,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": "WF_STAGE_4",
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "hitl-1",
+      "name": "Stage 4: HITL (Manual Review)",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.config.enable_esignature }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "esignature-bypass",
+      "name": "Enable E-Signatures?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        1600,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": "WF_STAGE_5",
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "esignature-1",
+      "name": "Stage 5: E-Signatures",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        1800,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.config.enable_payments }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "payments-bypass",
+      "name": "Enable Payments?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        2000,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": "WF_STAGE_6",
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "payments-1",
+      "name": "Stage 6: Payments",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        2200,
+        -200
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": "WF_STAGE_7",
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "ledger-1",
+      "name": "Stage 7: Ledger Sync",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1,
+      "position": [
+        2400,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Global Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Global Config": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split In Batches": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Stage 1: Ingestion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 1: Ingestion": {
+      "main": [
+        [
+          {
+            "node": "Stage 2: Extraction",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 2: Extraction": {
+      "main": [
+        [
+          {
+            "node": "High Confidence?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "High Confidence?": {
+      "main": [
+        [
+          {
+            "node": "Enable Fraud?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stage 4: HITL (Manual Review)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enable Fraud?": {
+      "main": [
+        [
+          {
+            "node": "Stage 3: Fraud & Compliance",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Enable E-Signatures?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 3: Fraud & Compliance": {
+      "main": [
+        [
+          {
+            "node": "Enable E-Signatures?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enable E-Signatures?": {
+      "main": [
+        [
+          {
+            "node": "Stage 5: E-Signatures",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Enable Payments?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 5: E-Signatures": {
+      "main": [
+        [
+          {
+            "node": "Enable Payments?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enable Payments?": {
+      "main": [
+        [
+          {
+            "node": "Stage 6: Payments",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stage 7: Ledger Sync",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 6: Payments": {
+      "main": [
+        [
+          {
+            "node": "Stage 7: Ledger Sync",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 4: HITL (Manual Review)": {
+      "main": [
+        [
+          {
+            "node": "Stage 7: Ledger Sync",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 7: Ledger Sync": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "createdAt": "2026-06-29T16:05:28.786Z",
+      "updatedAt": "2026-06-29T16:05:28.787Z",
+      "id": "tag_ledgerdemain",
+      "name": "Ledgerdemain"
+    },
+    {
+      "createdAt": "2026-06-29T16:05:28.787Z",
+      "updatedAt": "2026-06-29T16:05:28.787Z",
+      "id": "tag_jvon_dev",
+      "name": "By JVON DEV"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "id": "WF_STAGE_3",
-  "name": "Stage 3: Fraud & Compliance",
+  "name": "Ledgerdemain Stage 3: Fraud & Compliance",
   "nodes": [
     {
       "parameters": {},
@@ -8,7 +8,10 @@
       "name": "Execute Workflow Trigger",
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1,
-      "position": [0, 0]
+      "position": [
+        0,
+        0
+      ]
     },
     {
       "parameters": {
@@ -18,7 +21,10 @@
       "name": "Payload Builder",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [200, 0]
+      "position": [
+        200,
+        0
+      ]
     },
     {
       "parameters": {
@@ -29,7 +35,10 @@
       "name": "Loop Providers",
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
-      "position": [400, 0]
+      "position": [
+        400,
+        0
+      ]
     },
     {
       "parameters": {
@@ -57,7 +66,10 @@
       "name": "Switch Router",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 2,
-      "position": [600, 0]
+      "position": [
+        600,
+        0
+      ]
     },
     {
       "parameters": {
@@ -72,7 +84,10 @@
       "name": "Middesk (HTTP)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.1,
-      "position": [800, -200],
+      "position": [
+        800,
+        -200
+      ],
       "continueOnFail": true
     },
     {
@@ -86,7 +101,10 @@
       "name": "ComplyAdvantage (HTTP)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.1,
-      "position": [800, 0],
+      "position": [
+        800,
+        0
+      ],
       "continueOnFail": true
     },
     {
@@ -100,7 +118,10 @@
       "name": "TaxJar (HTTP)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.1,
-      "position": [800, 200],
+      "position": [
+        800,
+        200
+      ],
       "continueOnFail": true
     },
     {
@@ -109,7 +130,10 @@
       "name": "Merge",
       "type": "n8n-nodes-base.merge",
       "typeVersion": 2.1,
-      "position": [1000, 0]
+      "position": [
+        1000,
+        0
+      ]
     },
     {
       "parameters": {
@@ -119,7 +143,10 @@
       "name": "Response Normalizer",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [1200, 0]
+      "position": [
+        1200,
+        0
+      ]
     },
     {
       "parameters": {
@@ -140,7 +167,10 @@
       "name": "Return",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3,
-      "position": [1400, 0]
+      "position": [
+        1400,
+        0
+      ]
     }
   ],
   "connections": {
@@ -267,5 +297,19 @@
   },
   "settings": {
     "executionOrder": "v1"
-  }
+  },
+  "tags": [
+    {
+      "createdAt": "2026-06-29T16:05:28.793Z",
+      "updatedAt": "2026-06-29T16:05:28.793Z",
+      "id": "tag_ledgerdemain",
+      "name": "Ledgerdemain"
+    },
+    {
+      "createdAt": "2026-06-29T16:05:28.793Z",
+      "updatedAt": "2026-06-29T16:05:28.793Z",
+      "id": "tag_jvon_dev",
+      "name": "By JVON DEV"
+    }
+  ]
 }

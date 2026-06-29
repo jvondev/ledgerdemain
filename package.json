@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "sync:skills": "npx tiged czlonkowski/n8n-skills/skills .agents/skills --force",
-    "setup": "node setup.js",
-    "dev": "npx n8n"
+    "push": "node push.js",
+    "dev": "node dev.js"
   }
 }
