@@ -4,6 +4,8 @@
   "description": "n8n portfolio and active workflows",
   "private": true,
   "scripts": {
-    "sync:skills": "npx tiged czlonkowski/n8n-skills/skills .agents/skills --force"
+    "sync:skills": "npx tiged czlonkowski/n8n-skills/skills .agents/skills --force",
+    "setup": "node setup.js",
+    "dev": "npx n8n"
   }
 }

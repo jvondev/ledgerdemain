@@ -1,4 +1,5 @@
 {
+  "id": "WF_MASTER_ORCHESTRATOR",
   "name": "Master Orchestrator - Operations Pipeline",
   "nodes": [
     {
@@ -32,7 +33,7 @@
     },
     {
       "parameters": {
-        "workflowId": "stage_1_ingestion",
+        "workflowId": "WF_STAGE_1",
         "mode": "each",
         "options": {
           "waitForSubWorkflow": true
@@ -46,7 +47,7 @@
     },
     {
       "parameters": {
-        "workflowId": "stage_2_extraction",
+        "workflowId": "WF_STAGE_2",
         "mode": "each",
         "options": {
           "waitForSubWorkflow": true
@@ -94,7 +95,7 @@
     },
     {
       "parameters": {
-        "workflowId": "stage_3_fraud_compliance",
+        "workflowId": "WF_STAGE_3",
         "mode": "each",
         "options": {
           "waitForSubWorkflow": true
@@ -108,7 +109,7 @@
     },
     {
       "parameters": {
-        "workflowId": "stage_4_hitl",
+        "workflowId": "WF_STAGE_4",
         "mode": "each",
         "options": {
           "waitForSubWorkflow": true
@@ -122,7 +123,7 @@
     },
     {
       "parameters": {
-        "workflowId": "stage_7_ledger_sync",
+        "workflowId": "WF_STAGE_7",
         "mode": "each",
         "options": {
           "waitForSubWorkflow": true
