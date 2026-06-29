@@ -1,0 +1,267 @@
+{
+  "name": "Stage 6: Payments",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger",
+      "name": "Execute Workflow Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst providers = item.config?.providers?.payments || [\"stripe\"];\n\nreturn providers.map(provider => ({\n  json: {\n    ...item,\n    routing_provider: provider\n  },\n  binary: $input.item.binary\n}));"
+      },
+      "id": "router-build",
+      "name": "Payload Builder",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [200, 0]
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "loop",
+      "name": "Loop Providers",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [400, 0]
+    },
+    {
+      "parameters": {
+        "dataType": "string",
+        "value1": "={{ $json.routing_provider }}",
+        "rules": {
+          "rules": [
+            {
+              "value2": "stripe",
+              "output": 0
+            },
+            {
+              "value2": "wise",
+              "output": 1
+            },
+            {
+              "value2": "paypal",
+              "output": 2
+            }
+          ]
+        },
+        "fallbackOutput": 3
+      },
+      "id": "switch",
+      "name": "Switch Router",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 2,
+      "position": [600, 0]
+    },
+    {
+      "parameters": {
+        "resource": "paymentIntent",
+        "operation": "create",
+        "amount": "={{ $json.amount * 100 }}",
+        "currency": "usd"
+      },
+      "id": "stripe",
+      "name": "Stripe (Native)",
+      "type": "n8n-nodes-base.stripe",
+      "typeVersion": 1,
+      "position": [800, -200],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.sandbox.transferwise.tech/v1/transfers",
+        "sendBody": true,
+        "bodyParametersJson": "={{ JSON.stringify({ \"targetAccount\": $json.account_id, \"quoteUuid\": $json.quote_id }) }}"
+      },
+      "id": "wise",
+      "name": "Wise (HTTP)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [800, 0],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "resource": "order",
+        "operation": "create",
+        "intent": "CAPTURE"
+      },
+      "id": "paypal",
+      "name": "PayPal (Native)",
+      "type": "n8n-nodes-base.payPal",
+      "typeVersion": 1,
+      "position": [800, 200],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {},
+      "id": "merge",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2.1,
+      "position": [1000, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{\n  json: {\n    ...$input.first().json,\n    payment_processed: true\n  },\n  binary: $input.item.binary\n}];"
+      },
+      "id": "normalizer",
+      "name": "Response Normalizer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1200, 0]
+    },
+    {
+      "parameters": {
+        "keepOnlySet": true,
+        "values": {
+          "string": [
+            {
+              "name": "status",
+              "value": "success"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "return",
+      "name": "Return",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [1400, 0]
+    }
+  ],
+  "connections": {
+    "Execute Workflow Trigger": {
+      "main": [
+        [
+          {
+            "node": "Payload Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Payload Builder": {
+      "main": [
+        [
+          {
+            "node": "Loop Providers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Providers": {
+      "main": [
+        [
+          {
+            "node": "Response Normalizer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch Router": {
+      "main": [
+        [
+          {
+            "node": "Stripe (Native)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wise (HTTP)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "PayPal (Native)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stripe (Native)": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wise (HTTP)": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PayPal (Native)": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Loop Providers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Response Normalizer": {
+      "main": [
+        [
+          {
+            "node": "Return",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "name": "Stage 1: Ingestion",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger",
+      "name": "Execute Workflow Trigger",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prepare the payload for routing\nconst item = $input.first().json;\n// Providers array comes from the master orchestrator config\nconst providers = item.config?.providers?.ingestion || [\"gmail\"];\n\nreturn providers.map(provider => ({\n  json: {\n    ...item,\n    routing_provider: provider\n  },\n  binary: $input.item.binary // Preserve binary natively\n}));"
+      },
+      "id": "router-build",
+      "name": "Payload Builder",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [200, 0]
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "id": "loop",
+      "name": "Loop Providers",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [400, 0]
+    },
+    {
+      "parameters": {
+        "dataType": "string",
+        "value1": "={{ $json.routing_provider }}",
+        "rules": {
+          "rules": [
+            {
+              "value2": "gmail",
+              "output": 0
+            },
+            {
+              "value2": "outlook",
+              "output": 1
+            },
+            {
+              "value2": "mailgun",
+              "output": 2
+            }
+          ]
+        },
+        "fallbackOutput": 3
+      },
+      "id": "switch",
+      "name": "Switch Router",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 2,
+      "position": [600, 0]
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 1,
+        "options": {
+          "downloadAttachments": true
+        }
+      },
+      "id": "gmail",
+      "name": "Gmail (Native)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [800, -200],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 1,
+        "options": {
+          "downloadAttachments": true
+        }
+      },
+      "id": "outlook",
+      "name": "Outlook (Native)",
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [800, 0],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.mailgun.net/v3/events",
+        "sendHeaders": true,
+        "headerParameters": {
+          "Accept": "application/json"
+        },
+        "options": {
+          "responseFormat": "json"
+        }
+      },
+      "id": "mailgun",
+      "name": "Mailgun (HTTP)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [800, 200],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {},
+      "id": "merge",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2.1,
+      "position": [1000, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalize responses to a standard internal schema\nreturn [{\n  json: {\n    ...$input.first().json,\n    normalized_ingestion: true\n  },\n  binary: $input.item.binary // Preserve binary natively\n}];"
+      },
+      "id": "normalizer",
+      "name": "Response Normalizer",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1200, 0]
+    },
+    {
+      "parameters": {
+        "keepOnlySet": true,
+        "values": {
+          "string": [
+            {
+              "name": "status",
+              "value": "success"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "id": "return",
+      "name": "Return",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3,
+      "position": [1400, 0]
+    }
+  ],
+  "connections": {
+    "Execute Workflow Trigger": {
+      "main": [
+        [
+          {
+            "node": "Payload Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Payload Builder": {
+      "main": [
+        [
+          {
+            "node": "Loop Providers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Providers": {
+      "main": [
+        [
+          {
+            "node": "Response Normalizer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch Router",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch Router": {
+      "main": [
+        [
+          {
+            "node": "Gmail (Native)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Outlook (Native)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mailgun (HTTP)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail (Native)": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Outlook (Native)": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mailgun (HTTP)": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Loop Providers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Response Normalizer": {
+      "main": [
+        [
+          {
+            "node": "Return",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

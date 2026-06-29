@@ -1,0 +1,9 @@
+{
+  "name": "n8n-portfolio",
+  "version": "1.0.0",
+  "description": "n8n portfolio and active workflows",
+  "private": true,
+  "scripts": {
+    "sync:skills": "npx tiged czlonkowski/n8n-skills/skills .agents/skills --force"
+  }
+}
