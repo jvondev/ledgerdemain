@@ -3,22 +3,6 @@
   "name": "Ledgerdemain App",
   "nodes": [
     {
-      "parameters": {
-        "content": "## 📝 AVAILABLE PROVIDERS\n**Ingestion:** gmail, outlook, mailgun\n**Extraction:** openai, anthropic\n**Fraud:** middesk\n**HITL:** slack\n**E-signature:** docusign\n**Payments:** stripe\n**Ledger:** xero, quickbooks\n\n*Copy and paste the exact spelling into the Global Config node below.*",
-        "height": 260,
-        "width": 300,
-        "color": 5
-      },
-      "id": "sticky-1",
-      "name": "Sticky Note",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        150,
-        -300
-      ]
-    },
-    {
       "parameters": {},
       "id": "trigger-1",
       "name": "Webhook",

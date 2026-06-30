@@ -1,11 +1,19 @@
 {
-  "name": "n8n-portfolio",
+  "name": "ledgerdemain",
   "version": "1.0.0",
-  "description": "n8n portfolio and active workflows",
-  "private": true,
+  "description": "An open-source, AI-powered financial automation engine that orchestrates document ingestion, extraction, fraud compliance, e-signatures, payments, and ledger synchronization.",
+  "type": "module",
+  "private": false,
+  "bin": {
+    "ledgerdemain": "./bin/cli.js"
+  },
   "scripts": {
-    "sync:skills": "npx tiged czlonkowski/n8n-skills/skills .agents/skills --force",
-    "push": "node push.js",
-    "dev": "node dev.js"
+    "cli": "node bin/cli.js",
+    "dev": "node bin/cli.js dev",
+    "sync:skills": "npx tiged czlonkowski/n8n-skills/skills .agents/skills --force"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.6.0",
+    "picocolors": "^1.1.1"
   }
 }
