@@ -73,6 +73,7 @@
     },
     {
       "parameters": {
+        "resource": "message",
         "operation": "getAll",
         "limit": 1,
         "options": {
@@ -91,6 +92,7 @@
     },
     {
       "parameters": {
+        "resource": "message",
         "operation": "getAll",
         "limit": 1,
         "options": {
@@ -113,11 +115,14 @@
         "url": "https://api.mailgun.net/v3/events",
         "sendHeaders": true,
         "headerParameters": {
-          "Accept": "application/json"
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
         },
-        "options": {
-          "responseFormat": "json"
-        }
+        "options": {}
       },
       "id": "mailgun",
       "name": "Mailgun (HTTP)",

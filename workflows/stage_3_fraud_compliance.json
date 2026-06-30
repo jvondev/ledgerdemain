@@ -77,7 +77,12 @@
         "url": "https://api.middesk.com/v1/businesses/={{ $json.business_id }}",
         "sendHeaders": true,
         "headerParameters": {
-          "Accept": "application/json"
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
         }
       },
       "id": "middesk",

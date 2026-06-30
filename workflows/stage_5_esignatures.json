@@ -77,7 +77,12 @@
         "url": "https://demo.docusign.net/restapi/v2.1/accounts/={{ $json.account_id }}/envelopes",
         "sendHeaders": true,
         "headerParameters": {
-          "Accept": "application/json"
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
         }
       },
       "id": "docusign",
@@ -96,7 +101,12 @@
         "url": "https://api.pandadoc.com/public/v1/documents",
         "sendHeaders": true,
         "headerParameters": {
-          "Accept": "application/json"
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
         }
       },
       "id": "pandadoc",
@@ -115,7 +125,12 @@
         "url": "https://api.hellosign.com/v3/signature_request/send",
         "sendHeaders": true,
         "headerParameters": {
-          "Accept": "application/json"
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
         }
       },
       "id": "dropboxsign",

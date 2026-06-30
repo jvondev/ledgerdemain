@@ -10,7 +10,7 @@
   "scripts": {
     "cli": "node bin/cli.js",
     "dev": "node bin/cli.js dev",
-    "sync:skills": "npx tiged czlonkowski/n8n-skills/skills .agents/skills --force"
+    "sync:skills": "npx tiged czlonkowski/n8n-skills/skills .agents/skills --force && npx tiged yzhao062/anywhere-agents/skills/readme-polish .agents/skills/readme-polish --force && npx tiged yzhao062/agent-style/skills/style-review .agents/skills/style-review --force"
   },
   "dependencies": {
     "@clack/prompts": "^1.6.0",
