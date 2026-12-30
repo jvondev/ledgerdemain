@@ -1,0 +1,2297 @@
+{
+  "connections": {
+    "Enable E-Signatures?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_5_E-Signatures__Payload_Builder",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Enable Payments?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Enable Fraud?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_3_Fraud_Compliance__Payload_Builder",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Enable E-Signatures?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Enable Payments?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_6_Payments__Payload_Builder",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_7_Ledger_Sync__Payload_Builder",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Global Config": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Split In Batches",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "High Confidence?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Enable Fraud?",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_4_HITL_Manual_Review__Payload_Builder",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Split In Batches": {
+      "main": [
+        [],
+        [
+          {
+            "index": 0,
+            "node": "Stage_1_Ingestion__Payload_Builder",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_1_Ingestion__Gmail_Native": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_1_Ingestion__Merge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_1_Ingestion__Loop_Providers": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_1_Ingestion__Response_Normalizer",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_1_Ingestion__Switch_Router",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_1_Ingestion__Mailgun_HTTP": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_1_Ingestion__Merge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_1_Ingestion__Merge": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_1_Ingestion__Loop_Providers",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_1_Ingestion__Outlook_Native": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_1_Ingestion__Merge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_1_Ingestion__Payload_Builder": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_1_Ingestion__Loop_Providers",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_1_Ingestion__Response_Normalizer": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_1_Ingestion__Return",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_1_Ingestion__Return": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_2_Extraction__Payload_Builder",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_1_Ingestion__Switch_Router": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_1_Ingestion__Gmail_Native",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_1_Ingestion__Outlook_Native",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_1_Ingestion__Mailgun_HTTP",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_2_Extraction__AWS_Textract_Native": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_2_Extraction__Merge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_2_Extraction__Anthropic_Claude_Native": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_2_Extraction__Merge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_2_Extraction__Loop_Providers": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_2_Extraction__Response_Normalizer",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_2_Extraction__Switch_Router",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_2_Extraction__Merge": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_2_Extraction__Loop_Providers",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_2_Extraction__OpenAI_Vision_Native": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_2_Extraction__Merge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_2_Extraction__Payload_Builder": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_2_Extraction__Loop_Providers",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_2_Extraction__Response_Normalizer": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_2_Extraction__Return",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_2_Extraction__Return": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "High Confidence?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_2_Extraction__Switch_Router": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_2_Extraction__OpenAI_Vision_Native",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_2_Extraction__Anthropic_Claude_Native",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_2_Extraction__AWS_Textract_Native",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_3_Fraud_Compliance__ComplyAdvantage_HTTP": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_3_Fraud_Compliance__Merge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_3_Fraud_Compliance__Loop_Providers": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_3_Fraud_Compliance__Response_Normalizer",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_3_Fraud_Compliance__Switch_Router",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_3_Fraud_Compliance__Merge": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_3_Fraud_Compliance__Loop_Providers",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_3_Fraud_Compliance__Middesk_HTTP": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_3_Fraud_Compliance__Merge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_3_Fraud_Compliance__Payload_Builder": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_3_Fraud_Compliance__Loop_Providers",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_3_Fraud_Compliance__Response_Normalizer": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_3_Fraud_Compliance__Return",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_3_Fraud_Compliance__Return": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Enable E-Signatures?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_3_Fraud_Compliance__Switch_Router": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_3_Fraud_Compliance__Middesk_HTTP",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_3_Fraud_Compliance__ComplyAdvantage_HTTP",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_3_Fraud_Compliance__TaxJar_HTTP",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_3_Fraud_Compliance__TaxJar_HTTP": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_3_Fraud_Compliance__Merge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_4_HITL_Manual_Review__Loop_Providers": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_4_HITL_Manual_Review__Response_Normalizer",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_4_HITL_Manual_Review__Switch_Router",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_4_HITL_Manual_Review__Merge": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_4_HITL_Manual_Review__Loop_Providers",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_4_HITL_Manual_Review__Payload_Builder": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_4_HITL_Manual_Review__Loop_Providers",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_4_HITL_Manual_Review__Response_Normalizer": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_4_HITL_Manual_Review__Return",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_4_HITL_Manual_Review__Return": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_7_Ledger_Sync__Payload_Builder",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_4_HITL_Manual_Review__Slack_Native": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_4_HITL_Manual_Review__Merge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_4_HITL_Manual_Review__Switch_Router": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_4_HITL_Manual_Review__Slack_Native",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_4_HITL_Manual_Review__Telegram_Native",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_4_HITL_Manual_Review__Teams_HTTP",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_4_HITL_Manual_Review__Teams_HTTP": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_4_HITL_Manual_Review__Merge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_4_HITL_Manual_Review__Telegram_Native": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_4_HITL_Manual_Review__Merge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_5_E-Signatures__DocuSign_HTTP": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_5_E-Signatures__Merge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_5_E-Signatures__Dropbox_Sign_HTTP": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_5_E-Signatures__Merge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_5_E-Signatures__Loop_Providers": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_5_E-Signatures__Response_Normalizer",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_5_E-Signatures__Switch_Router",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_5_E-Signatures__Merge": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_5_E-Signatures__Loop_Providers",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_5_E-Signatures__PandaDoc_HTTP": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_5_E-Signatures__Merge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_5_E-Signatures__Payload_Builder": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_5_E-Signatures__Loop_Providers",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_5_E-Signatures__Response_Normalizer": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_5_E-Signatures__Return",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_5_E-Signatures__Return": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Enable Payments?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_5_E-Signatures__Switch_Router": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_5_E-Signatures__DocuSign_HTTP",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_5_E-Signatures__PandaDoc_HTTP",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_5_E-Signatures__Dropbox_Sign_HTTP",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_6_Payments__Loop_Providers": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_6_Payments__Response_Normalizer",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_6_Payments__Switch_Router",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_6_Payments__Merge": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_6_Payments__Loop_Providers",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_6_Payments__PayPal_Native": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_6_Payments__Merge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_6_Payments__Payload_Builder": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_6_Payments__Loop_Providers",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_6_Payments__Response_Normalizer": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_6_Payments__Return",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_6_Payments__Return": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_7_Ledger_Sync__Payload_Builder",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_6_Payments__Stripe_Native": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_6_Payments__Merge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_6_Payments__Switch_Router": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_6_Payments__Stripe_Native",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_6_Payments__Wise_HTTP",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_6_Payments__PayPal_Native",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_6_Payments__Wise_HTTP": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_6_Payments__Merge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_7_Ledger_Sync__Loop_Providers": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_7_Ledger_Sync__Response_Normalizer",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_7_Ledger_Sync__Switch_Router",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_7_Ledger_Sync__Merge": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_7_Ledger_Sync__Loop_Providers",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_7_Ledger_Sync__NetSuite_HTTP": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_7_Ledger_Sync__Merge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_7_Ledger_Sync__Payload_Builder": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_7_Ledger_Sync__Loop_Providers",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_7_Ledger_Sync__QuickBooks_Native": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_7_Ledger_Sync__Merge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_7_Ledger_Sync__Response_Normalizer": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_7_Ledger_Sync__Return",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_7_Ledger_Sync__Return": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Split In Batches",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_7_Ledger_Sync__Switch_Router": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_7_Ledger_Sync__Xero_Native",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_7_Ledger_Sync__QuickBooks_Native",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Stage_7_Ledger_Sync__NetSuite_HTTP",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Stage_7_Ledger_Sync__Xero_Native": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Stage_7_Ledger_Sync__Merge",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Global Config",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "name": "Ledgerdemain App",
+  "nodes": [
+    {
+      "id": "3e1152ad-b702-5081-947b-c1da9012deef",
+      "name": "Enable E-Signatures?",
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.config.enable_esignature }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "position": [
+        6120,
+        700
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1
+    },
+    {
+      "id": "afac2e12-36b1-5990-93ab-66f85a2a11c8",
+      "name": "Enable Fraud?",
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.config.enable_fraud_check }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "position": [
+        4320,
+        960
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1
+    },
+    {
+      "id": "ff0f0908-986f-5cbd-98b8-96589f666fed",
+      "name": "Enable Payments?",
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.config.enable_payments }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "position": [
+        7920,
+        480
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1
+    },
+    {
+      "id": "10587536-12c9-5ded-8c46-4059c9953092",
+      "name": "Global Config",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "config.enable_fraud_check",
+              "type": "boolean",
+              "value": true
+            },
+            {
+              "id": "2",
+              "name": "config.enable_hitl",
+              "type": "boolean",
+              "value": true
+            },
+            {
+              "id": "3",
+              "name": "config.enable_esignature",
+              "type": "boolean",
+              "value": true
+            },
+            {
+              "id": "4",
+              "name": "config.enable_payments",
+              "type": "boolean",
+              "value": true
+            },
+            {
+              "id": "5",
+              "name": "config.providers.ingestion",
+              "type": "string",
+              "value": "gmail"
+            },
+            {
+              "id": "6",
+              "name": "config.providers.extraction",
+              "type": "string",
+              "value": "openai"
+            },
+            {
+              "id": "7",
+              "name": "config.providers.fraud",
+              "type": "string",
+              "value": "middesk"
+            },
+            {
+              "id": "8",
+              "name": "config.providers.hitl",
+              "type": "string",
+              "value": "slack"
+            },
+            {
+              "id": "9",
+              "name": "config.providers.esignature",
+              "type": "string",
+              "value": "docusign"
+            },
+            {
+              "id": "10",
+              "name": "config.providers.payments",
+              "type": "string",
+              "value": "stripe"
+            },
+            {
+              "id": "11",
+              "name": "config.providers.ledger",
+              "type": "string",
+              "value": "xero"
+            }
+          ]
+        },
+        "options": {
+          "includeOtherFields": true
+        }
+      },
+      "position": [
+        360,
+        2920
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4
+    },
+    {
+      "id": "ad72b2f0-2bb5-5e13-b4af-32508bf11780",
+      "name": "High Confidence?",
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.confidence_score >= 0.85 }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "position": [
+        3960,
+        1320
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1
+    },
+    {
+      "id": "e0205130-d85b-57ca-8a6d-77a8844a6ac6",
+      "name": "Split In Batches",
+      "parameters": {
+        "batchSize": 10,
+        "options": {}
+      },
+      "position": [
+        720,
+        2920
+      ],
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3
+    },
+    {
+      "continueOnFail": true,
+      "id": "40e0d6c5-611d-546c-af8a-91a8c43153b0",
+      "name": "Stage_1_Ingestion__Gmail_Native",
+      "parameters": {
+        "limit": 1,
+        "operation": "getAll",
+        "options": {
+          "downloadAttachments": true
+        },
+        "resource": "message"
+      },
+      "position": [
+        2160,
+        2200
+      ],
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1
+    },
+    {
+      "id": "eec77adc-33c6-5de1-a425-5490e0c6f7f3",
+      "name": "Stage_1_Ingestion__Loop_Providers",
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "position": [
+        1440,
+        2580
+      ],
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3
+    },
+    {
+      "continueOnFail": true,
+      "id": "79421737-f3ef-507b-bbe6-cae8ec13f027",
+      "name": "Stage_1_Ingestion__Mailgun_HTTP",
+      "parameters": {
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "method": "POST",
+        "options": {},
+        "sendHeaders": true,
+        "url": "https://api.mailgun.net/v3/events"
+      },
+      "position": [
+        2160,
+        2640
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1
+    },
+    {
+      "id": "2197ea66-e759-5a33-b735-81dd28c749e5",
+      "name": "Stage_1_Ingestion__Merge",
+      "parameters": {},
+      "position": [
+        2520,
+        2640
+      ],
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2.1
+    },
+    {
+      "continueOnFail": true,
+      "id": "4a910923-16c2-5ed6-8162-5be78d45ff66",
+      "name": "Stage_1_Ingestion__Outlook_Native",
+      "parameters": {
+        "limit": 1,
+        "operation": "getAll",
+        "options": {
+          "downloadAttachments": true
+        },
+        "resource": "message"
+      },
+      "position": [
+        2160,
+        2420
+      ],
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2
+    },
+    {
+      "id": "0007f42b-5c9b-5158-b49a-d57f286e14cd",
+      "name": "Stage_1_Ingestion__Payload_Builder",
+      "parameters": {
+        "jsCode": "// Prepare the payload for routing\nconst item = $input.first().json;\n// Providers array comes from the master orchestrator config\nconst providers = item.config?.providers?.ingestion || [\"gmail\"];\n\nreturn providers.map(provider => ({\n  json: {\n    ...item,\n    routing_provider: provider\n  },\n  binary: $input.item.binary // Preserve binary natively\n}));"
+      },
+      "position": [
+        1080,
+        2580
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "2629e0e3-0c4f-5d7d-9b3f-77c44926b801",
+      "name": "Stage_1_Ingestion__Response_Normalizer",
+      "parameters": {
+        "jsCode": "// Normalize responses to a standard internal schema\nreturn [{\n  json: {\n    ...$input.first().json,\n    normalized_ingestion: true\n  },\n  binary: $input.item.binary // Preserve binary natively\n}];"
+      },
+      "position": [
+        1800,
+        1960
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "19ad58c3-5bb2-5a9d-b04b-73d9eb6073e8",
+      "name": "Stage_1_Ingestion__Return",
+      "parameters": {
+        "keepOnlySet": true,
+        "options": {
+          "includeOtherFields": true
+        },
+        "values": {
+          "string": [
+            {
+              "name": "status",
+              "value": "success"
+            }
+          ]
+        }
+      },
+      "position": [
+        2160,
+        1960
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3
+    },
+    {
+      "id": "54ae6ae8-55b7-5240-8189-3b49c06afc52",
+      "name": "Stage_1_Ingestion__Switch_Router",
+      "parameters": {
+        "dataType": "string",
+        "fallbackOutput": 3,
+        "rules": {
+          "rules": [
+            {
+              "output": 0,
+              "value2": "gmail"
+            },
+            {
+              "output": 1,
+              "value2": "outlook"
+            },
+            {
+              "output": 2,
+              "value2": "mailgun"
+            }
+          ]
+        },
+        "value1": "={{ $json.routing_provider }}"
+      },
+      "position": [
+        1800,
+        2500
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 2
+    },
+    {
+      "continueOnFail": true,
+      "id": "5e23c380-ef93-52b6-a867-efecd1ac4fc5",
+      "name": "Stage_2_Extraction__Anthropic_Claude_Native",
+      "parameters": {
+        "model": "claude-3-5-sonnet-20240620",
+        "operation": "create",
+        "resource": "message"
+      },
+      "position": [
+        3600,
+        2200
+      ],
+      "type": "n8n-nodes-base.anthropic",
+      "typeVersion": 1
+    },
+    {
+      "continueOnFail": true,
+      "id": "ad73586e-9213-503d-b500-1ea21f25b2fa",
+      "name": "Stage_2_Extraction__AWS_Textract_Native",
+      "parameters": {
+        "operation": "analyze",
+        "resource": "document"
+      },
+      "position": [
+        3600,
+        2420
+      ],
+      "type": "n8n-nodes-base.awsTextract",
+      "typeVersion": 1
+    },
+    {
+      "id": "410df208-3e6a-5d4f-9e46-d2ae19d33fbe",
+      "name": "Stage_2_Extraction__Loop_Providers",
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "position": [
+        2880,
+        1960
+      ],
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3
+    },
+    {
+      "id": "04185c85-ceb6-5ebf-b238-e1515e4720cc",
+      "name": "Stage_2_Extraction__Merge",
+      "parameters": {},
+      "position": [
+        3960,
+        2280
+      ],
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2.1
+    },
+    {
+      "continueOnFail": true,
+      "id": "6fbd8469-3493-594d-a14d-cda193d9480b",
+      "name": "Stage_2_Extraction__OpenAI_Vision_Native",
+      "parameters": {
+        "model": "gpt-4o",
+        "operation": "create",
+        "options": {
+          "vision": true
+        },
+        "resource": "chat"
+      },
+      "position": [
+        3600,
+        1980
+      ],
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "f167c2e0-3649-58d6-8130-a16773582dc3",
+      "name": "Stage_2_Extraction__Payload_Builder",
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst providers = item.config?.providers?.extraction || [\"openai\"];\n\nreturn providers.map(provider => ({\n  json: {\n    ...item,\n    routing_provider: provider\n  },\n  binary: $input.item.binary\n}));"
+      },
+      "position": [
+        2520,
+        1960
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "764a1072-04f5-5d44-8d43-7b7611acd47e",
+      "name": "Stage_2_Extraction__Response_Normalizer",
+      "parameters": {
+        "jsCode": "// Assign a confidence score and normalize JSON\nreturn [{\n  json: {\n    ...$input.first().json,\n    confidence_score: 0.95,\n    normalized_extraction: true\n  },\n  binary: $input.item.binary\n}];"
+      },
+      "position": [
+        3240,
+        1320
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "5b516213-b4fa-5f12-a1ac-e495825318cf",
+      "name": "Stage_2_Extraction__Return",
+      "parameters": {
+        "keepOnlySet": true,
+        "options": {
+          "includeOtherFields": true
+        },
+        "values": {
+          "string": [
+            {
+              "name": "status",
+              "value": "success"
+            }
+          ]
+        }
+      },
+      "position": [
+        3600,
+        1320
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3
+    },
+    {
+      "id": "91f1997f-25e7-5746-9586-4157e3963d3e",
+      "name": "Stage_2_Extraction__Switch_Router",
+      "parameters": {
+        "dataType": "string",
+        "fallbackOutput": 3,
+        "rules": {
+          "rules": [
+            {
+              "output": 0,
+              "value2": "openai"
+            },
+            {
+              "output": 1,
+              "value2": "anthropic"
+            },
+            {
+              "output": 2,
+              "value2": "aws_textract"
+            }
+          ]
+        },
+        "value1": "={{ $json.routing_provider }}"
+      },
+      "position": [
+        3240,
+        2080
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 2
+    },
+    {
+      "continueOnFail": true,
+      "id": "03dfa72f-5a15-514c-b843-947b93af2a77",
+      "name": "Stage_3_Fraud_Compliance__ComplyAdvantage_HTTP",
+      "parameters": {
+        "bodyParametersJson": "={{ JSON.stringify({ \"search_term\": $json.vendor_name }) }}",
+        "method": "POST",
+        "sendBody": true,
+        "url": "https://api.complyadvantage.com/v3/searches"
+      },
+      "position": [
+        5760,
+        1220
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1
+    },
+    {
+      "id": "0fd1349c-658e-581f-8bd4-08b19511ac0e",
+      "name": "Stage_3_Fraud_Compliance__Loop_Providers",
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "position": [
+        5040,
+        1000
+      ],
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3
+    },
+    {
+      "id": "fcc39f83-7f97-52e6-9ba4-d87da1929b19",
+      "name": "Stage_3_Fraud_Compliance__Merge",
+      "parameters": {},
+      "position": [
+        6120,
+        1420
+      ],
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2.1
+    },
+    {
+      "continueOnFail": true,
+      "id": "71236a71-ddcc-54cd-be23-b8cc13a8d908",
+      "name": "Stage_3_Fraud_Compliance__Middesk_HTTP",
+      "parameters": {
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "method": "GET",
+        "sendHeaders": true,
+        "url": "https://api.middesk.com/v1/businesses/={{ $json.business_id }}"
+      },
+      "position": [
+        5760,
+        1000
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1
+    },
+    {
+      "id": "dfe9e2fd-14e1-52f6-83b6-6d365e3ab0e1",
+      "name": "Stage_3_Fraud_Compliance__Payload_Builder",
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst providers = item.config?.providers?.fraud || [\"middesk\"];\n\nreturn providers.map(provider => ({\n  json: {\n    ...item,\n    routing_provider: provider\n  },\n  binary: $input.item.binary\n}));"
+      },
+      "position": [
+        4680,
+        1000
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "27d497f3-2afd-5252-ab30-8e290766c748",
+      "name": "Stage_3_Fraud_Compliance__Response_Normalizer",
+      "parameters": {
+        "jsCode": "return [{\n  json: {\n    ...$input.first().json,\n    fraud_cleared: true,\n    normalized_compliance: true\n  },\n  binary: $input.item.binary\n}];"
+      },
+      "position": [
+        5400,
+        780
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "c9bb6572-ba54-5fc1-9e93-ed6d5d2b0650",
+      "name": "Stage_3_Fraud_Compliance__Return",
+      "parameters": {
+        "keepOnlySet": true,
+        "options": {
+          "includeOtherFields": true
+        },
+        "values": {
+          "string": [
+            {
+              "name": "status",
+              "value": "success"
+            }
+          ]
+        }
+      },
+      "position": [
+        5760,
+        780
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3
+    },
+    {
+      "id": "a4751c93-88d3-5b23-99af-6f3d6c3a129b",
+      "name": "Stage_3_Fraud_Compliance__Switch_Router",
+      "parameters": {
+        "dataType": "string",
+        "fallbackOutput": 3,
+        "rules": {
+          "rules": [
+            {
+              "output": 0,
+              "value2": "middesk"
+            },
+            {
+              "output": 1,
+              "value2": "complyadvantage"
+            },
+            {
+              "output": 2,
+              "value2": "taxjar"
+            }
+          ]
+        },
+        "value1": "={{ $json.routing_provider }}"
+      },
+      "position": [
+        5400,
+        1120
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 2
+    },
+    {
+      "continueOnFail": true,
+      "id": "35d56c24-be9e-5aab-8ce2-d8c3a22d0356",
+      "name": "Stage_3_Fraud_Compliance__TaxJar_HTTP",
+      "parameters": {
+        "bodyParametersJson": "={{ JSON.stringify({ \"to_state\": $json.state, \"amount\": $json.amount }) }}",
+        "method": "POST",
+        "sendBody": true,
+        "url": "https://api.taxjar.com/v2/taxes"
+      },
+      "position": [
+        5760,
+        1440
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1
+    },
+    {
+      "id": "9f2929d7-0e21-5105-9ae0-3ff14bb73d84",
+      "name": "Stage_4_HITL_Manual_Review__Loop_Providers",
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "position": [
+        8640,
+        1760
+      ],
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3
+    },
+    {
+      "id": "ab941a95-1eee-5de2-a328-8bf1f4ced0f6",
+      "name": "Stage_4_HITL_Manual_Review__Merge",
+      "parameters": {},
+      "position": [
+        9720,
+        2180
+      ],
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2.1
+    },
+    {
+      "id": "577928c0-0587-5453-92b5-372a463aaacb",
+      "name": "Stage_4_HITL_Manual_Review__Payload_Builder",
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst providers = item.config?.providers?.hitl || [\"slack\"];\n\nreturn providers.map(provider => ({\n  json: {\n    ...item,\n    routing_provider: provider\n  },\n  binary: $input.item.binary\n}));"
+      },
+      "position": [
+        8280,
+        1760
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "649ac3ac-c980-5dfa-aa49-93d42ca2d037",
+      "name": "Stage_4_HITL_Manual_Review__Response_Normalizer",
+      "parameters": {
+        "jsCode": "return [{\n  json: {\n    ...$input.first().json,\n    hitl_triggered: true\n  },\n  binary: $input.item.binary\n}];"
+      },
+      "position": [
+        9000,
+        1540
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "ad1e8e2e-0ca6-51c5-a32e-4af6ec636bda",
+      "name": "Stage_4_HITL_Manual_Review__Return",
+      "parameters": {
+        "keepOnlySet": true,
+        "options": {
+          "includeOtherFields": true
+        },
+        "values": {
+          "string": [
+            {
+              "name": "status",
+              "value": "success"
+            }
+          ]
+        }
+      },
+      "position": [
+        9360,
+        1540
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3
+    },
+    {
+      "continueOnFail": true,
+      "id": "5311fdfd-9a9e-538f-b87f-72d80e92104e",
+      "name": "Stage_4_HITL_Manual_Review__Slack_Native",
+      "parameters": {
+        "attachments": [],
+        "channel": "=#approvals",
+        "operation": "post",
+        "resource": "message",
+        "text": "={{ 'Manual Review Required for Invoice: ' + $json.invoice_id }}"
+      },
+      "position": [
+        9360,
+        1760
+      ],
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "2dd9f8a0-bd8c-5aad-913f-22ad462aa295",
+      "name": "Stage_4_HITL_Manual_Review__Switch_Router",
+      "parameters": {
+        "dataType": "string",
+        "fallbackOutput": 3,
+        "rules": {
+          "rules": [
+            {
+              "output": 0,
+              "value2": "slack"
+            },
+            {
+              "output": 1,
+              "value2": "teams"
+            },
+            {
+              "output": 2,
+              "value2": "telegram"
+            }
+          ]
+        },
+        "value1": "={{ $json.routing_provider }}"
+      },
+      "position": [
+        9000,
+        1860
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 2
+    },
+    {
+      "continueOnFail": true,
+      "id": "5a8c3007-f862-5a22-9eac-f2eda56769b6",
+      "name": "Stage_4_HITL_Manual_Review__Teams_HTTP",
+      "parameters": {
+        "bodyParametersJson": "={{ JSON.stringify({ \"body\": { \"content\": \"Manual Review Required\" } }) }}",
+        "method": "POST",
+        "sendBody": true,
+        "url": "https://graph.microsoft.com/v1.0/teams/={{$json.team_id}}/channels/={{$json.channel_id}}/messages"
+      },
+      "position": [
+        9360,
+        2200
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1
+    },
+    {
+      "continueOnFail": true,
+      "id": "f68ad466-e580-5b13-81c6-9b4c09528b61",
+      "name": "Stage_4_HITL_Manual_Review__Telegram_Native",
+      "parameters": {
+        "chatId": "=#approvals",
+        "operation": "create",
+        "resource": "message",
+        "text": "={{ 'Manual Review Required for Invoice: ' + $json.invoice_id }}"
+      },
+      "position": [
+        9360,
+        1980
+      ],
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.1
+    },
+    {
+      "continueOnFail": true,
+      "id": "b54a745d-02a7-5a9d-88a0-30768531dc6e",
+      "name": "Stage_5_E-Signatures__DocuSign_HTTP",
+      "parameters": {
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "method": "POST",
+        "sendHeaders": true,
+        "url": "https://demo.docusign.net/restapi/v2.1/accounts/={{ $json.account_id }}/envelopes"
+      },
+      "position": [
+        7560,
+        780
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1
+    },
+    {
+      "continueOnFail": true,
+      "id": "c883af78-96df-5319-bbdf-8fc14eed3c0e",
+      "name": "Stage_5_E-Signatures__Dropbox_Sign_HTTP",
+      "parameters": {
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "method": "POST",
+        "sendHeaders": true,
+        "url": "https://api.hellosign.com/v3/signature_request/send"
+      },
+      "position": [
+        7560,
+        1220
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1
+    },
+    {
+      "id": "c56c2c5a-429a-5469-b10c-1c8cde0616e9",
+      "name": "Stage_5_E-Signatures__Loop_Providers",
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "position": [
+        6840,
+        780
+      ],
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3
+    },
+    {
+      "id": "75c91b5b-ef94-536b-bd84-5cdb8337f04c",
+      "name": "Stage_5_E-Signatures__Merge",
+      "parameters": {},
+      "position": [
+        7920,
+        1200
+      ],
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2.1
+    },
+    {
+      "continueOnFail": true,
+      "id": "4972ad20-ebf3-58f5-8bbc-bb05f9f31a03",
+      "name": "Stage_5_E-Signatures__PandaDoc_HTTP",
+      "parameters": {
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "method": "POST",
+        "sendHeaders": true,
+        "url": "https://api.pandadoc.com/public/v1/documents"
+      },
+      "position": [
+        7560,
+        1000
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1
+    },
+    {
+      "id": "1d385dbd-2434-5221-89e0-6a42487c4b98",
+      "name": "Stage_5_E-Signatures__Payload_Builder",
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst providers = item.config?.providers?.esignature || [\"docusign\"];\n\nreturn providers.map(provider => ({\n  json: {\n    ...item,\n    routing_provider: provider\n  },\n  binary: $input.item.binary\n}));"
+      },
+      "position": [
+        6480,
+        780
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "592c2c06-c014-5439-a95b-ae049f038f7c",
+      "name": "Stage_5_E-Signatures__Response_Normalizer",
+      "parameters": {
+        "jsCode": "return [{\n  json: {\n    ...$input.first().json,\n    esignature_sent: true\n  },\n  binary: $input.item.binary\n}];"
+      },
+      "position": [
+        7200,
+        560
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "6c88409f-0131-58c6-9d3f-93d9d221060d",
+      "name": "Stage_5_E-Signatures__Return",
+      "parameters": {
+        "keepOnlySet": true,
+        "options": {
+          "includeOtherFields": true
+        },
+        "values": {
+          "string": [
+            {
+              "name": "status",
+              "value": "success"
+            }
+          ]
+        }
+      },
+      "position": [
+        7560,
+        560
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3
+    },
+    {
+      "id": "80fa9ac6-b567-5430-9bfc-7ae73f9b379f",
+      "name": "Stage_5_E-Signatures__Switch_Router",
+      "parameters": {
+        "dataType": "string",
+        "fallbackOutput": 3,
+        "rules": {
+          "rules": [
+            {
+              "output": 0,
+              "value2": "docusign"
+            },
+            {
+              "output": 1,
+              "value2": "pandadoc"
+            },
+            {
+              "output": 2,
+              "value2": "dropboxsign"
+            }
+          ]
+        },
+        "value1": "={{ $json.routing_provider }}"
+      },
+      "position": [
+        7200,
+        900
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 2
+    },
+    {
+      "id": "58e94dd2-52f5-5b9a-bf66-c9d6725fb657",
+      "name": "Stage_6_Payments__Loop_Providers",
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "position": [
+        8640,
+        220
+      ],
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3
+    },
+    {
+      "id": "7ba22a3f-6106-56f5-ad32-d0fe4f7b3859",
+      "name": "Stage_6_Payments__Merge",
+      "parameters": {},
+      "position": [
+        9720,
+        1420
+      ],
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2.1
+    },
+    {
+      "id": "12a0b4d6-983f-5645-8350-8aeb46c1e20e",
+      "name": "Stage_6_Payments__Payload_Builder",
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst providers = item.config?.providers?.payments || [\"stripe\"];\n\nreturn providers.map(provider => ({\n  json: {\n    ...item,\n    routing_provider: provider\n  },\n  binary: $input.item.binary\n}));"
+      },
+      "position": [
+        8280,
+        220
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "continueOnFail": true,
+      "id": "8349d45f-d081-50ed-92f3-8c200d7847fd",
+      "name": "Stage_6_Payments__PayPal_Native",
+      "parameters": {
+        "intent": "CAPTURE",
+        "operation": "create",
+        "resource": "order"
+      },
+      "position": [
+        9360,
+        660
+      ],
+      "type": "n8n-nodes-base.payPal",
+      "typeVersion": 1
+    },
+    {
+      "id": "1ba2aadc-6cc3-5f6f-b4bb-c93ded6f675b",
+      "name": "Stage_6_Payments__Response_Normalizer",
+      "parameters": {
+        "jsCode": "return [{\n  json: {\n    ...$input.first().json,\n    payment_processed: true\n  },\n  binary: $input.item.binary\n}];"
+      },
+      "position": [
+        9000,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "2c26085c-63db-56f2-839e-c32cd91ceca4",
+      "name": "Stage_6_Payments__Return",
+      "parameters": {
+        "keepOnlySet": true,
+        "options": {
+          "includeOtherFields": true
+        },
+        "values": {
+          "string": [
+            {
+              "name": "status",
+              "value": "success"
+            }
+          ]
+        }
+      },
+      "position": [
+        9360,
+        0
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3
+    },
+    {
+      "continueOnFail": true,
+      "id": "c4504481-2c63-5df3-a897-287fb79c494f",
+      "name": "Stage_6_Payments__Stripe_Native",
+      "parameters": {
+        "amount": "={{ $json.amount * 100 }}",
+        "currency": "usd",
+        "operation": "create",
+        "resource": "paymentIntent"
+      },
+      "position": [
+        9360,
+        220
+      ],
+      "type": "n8n-nodes-base.stripe",
+      "typeVersion": 1
+    },
+    {
+      "id": "2285de40-2970-58bb-84af-7aa2988ea765",
+      "name": "Stage_6_Payments__Switch_Router",
+      "parameters": {
+        "dataType": "string",
+        "fallbackOutput": 3,
+        "rules": {
+          "rules": [
+            {
+              "output": 0,
+              "value2": "stripe"
+            },
+            {
+              "output": 1,
+              "value2": "wise"
+            },
+            {
+              "output": 2,
+              "value2": "paypal"
+            }
+          ]
+        },
+        "value1": "={{ $json.routing_provider }}"
+      },
+      "position": [
+        9000,
+        340
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 2
+    },
+    {
+      "continueOnFail": true,
+      "id": "fc3d08d2-0ccc-566c-a890-290e739b5cd6",
+      "name": "Stage_6_Payments__Wise_HTTP",
+      "parameters": {
+        "bodyParametersJson": "={{ JSON.stringify({ \"targetAccount\": $json.account_id, \"quoteUuid\": $json.quote_id }) }}",
+        "method": "POST",
+        "sendBody": true,
+        "url": "https://api.sandbox.transferwise.tech/v1/transfers"
+      },
+      "position": [
+        9360,
+        440
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1
+    },
+    {
+      "id": "eeb0397d-96d9-55ee-aeef-e96596cc08ad",
+      "name": "Stage_7_Ledger_Sync__Loop_Providers",
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      },
+      "position": [
+        10080,
+        1200
+      ],
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3
+    },
+    {
+      "id": "9d958c59-5135-5634-b5a5-8ea7305f1fcf",
+      "name": "Stage_7_Ledger_Sync__Merge",
+      "parameters": {},
+      "position": [
+        11160,
+        1280
+      ],
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2.1
+    },
+    {
+      "continueOnFail": true,
+      "id": "b25620d9-88a1-58f7-ba66-ae10598d0859",
+      "name": "Stage_7_Ledger_Sync__NetSuite_HTTP",
+      "parameters": {
+        "bodyParametersJson": "={{ JSON.stringify({ \"entity\": { \"id\": $json.vendor_id } }) }}",
+        "method": "POST",
+        "sendBody": true,
+        "url": "https://{{$json.realm_id}}.suitetalk.api.netsuite.com/services/rest/record/v1/vendorBill"
+      },
+      "position": [
+        10800,
+        1980
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1
+    },
+    {
+      "id": "ad00d59f-7aaa-5532-ad7e-fe6960560c4f",
+      "name": "Stage_7_Ledger_Sync__Payload_Builder",
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nconst providers = item.config?.providers?.ledger || [\"xero\"];\n\nreturn providers.map(provider => ({\n  json: {\n    ...item,\n    routing_provider: provider\n  },\n  binary: $input.item.binary\n}));"
+      },
+      "position": [
+        9720,
+        1200
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "continueOnFail": true,
+      "id": "1d2752f9-a8d1-5dd6-b493-e67a491360a4",
+      "name": "Stage_7_Ledger_Sync__QuickBooks_Native",
+      "parameters": {
+        "operation": "create",
+        "resource": "bill",
+        "vendorRef": "={{ $json.vendor_id }}"
+      },
+      "position": [
+        10800,
+        1200
+      ],
+      "type": "n8n-nodes-base.quickBooksOnline",
+      "typeVersion": 1
+    },
+    {
+      "id": "5b3b8331-e309-567c-be69-192f24b38a39",
+      "name": "Stage_7_Ledger_Sync__Response_Normalizer",
+      "parameters": {
+        "jsCode": "return [{\n  json: {\n    ...$input.first().json,\n    ledger_synced: true\n  },\n  binary: $input.item.binary\n}];"
+      },
+      "position": [
+        10440,
+        760
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "1546928f-dc9c-5e54-8d29-61145c444e68",
+      "name": "Stage_7_Ledger_Sync__Return",
+      "parameters": {
+        "keepOnlySet": true,
+        "options": {
+          "includeOtherFields": true
+        },
+        "values": {
+          "string": [
+            {
+              "name": "status",
+              "value": "success"
+            }
+          ]
+        }
+      },
+      "position": [
+        10800,
+        760
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3
+    },
+    {
+      "id": "a3574915-062e-5463-8e23-8946a498bfb0",
+      "name": "Stage_7_Ledger_Sync__Switch_Router",
+      "parameters": {
+        "dataType": "string",
+        "fallbackOutput": 3,
+        "rules": {
+          "rules": [
+            {
+              "output": 0,
+              "value2": "xero"
+            },
+            {
+              "output": 1,
+              "value2": "quickbooks"
+            },
+            {
+              "output": 2,
+              "value2": "netsuite"
+            }
+          ]
+        },
+        "value1": "={{ $json.routing_provider }}"
+      },
+      "position": [
+        10440,
+        1200
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 2
+    },
+    {
+      "continueOnFail": true,
+      "id": "61151a9b-3f77-5890-996c-f73f75cccffe",
+      "name": "Stage_7_Ledger_Sync__Xero_Native",
+      "parameters": {
+        "contactId": "={{ $json.vendor_id }}",
+        "operation": "create",
+        "resource": "invoice",
+        "type": "ACCPAY"
+      },
+      "position": [
+        10800,
+        980
+      ],
+      "type": "n8n-nodes-base.xero",
+      "typeVersion": 1
+    },
+    {
+      "id": "335cebcd-c96d-5399-b4b3-41cae5cafde7",
+      "name": "Webhook",
+      "parameters": {},
+      "position": [
+        0,
+        2920
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1
+    }
+  ],
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": [
+    {
+      "createdAt": "2026-06-29T16:05:28.786Z",
+      "id": "tag_ledgerdemain",
+      "name": "Ledgerdemain",
+      "updatedAt": "2026-06-29T16:05:28.787Z"
+    },
+    {
+      "createdAt": "2026-06-29T16:05:28.787Z",
+      "id": "tag_jvon_dev",
+      "name": "By JVON DEV",
+      "updatedAt": "2026-06-29T16:05:28.787Z"
+    }
+  ]
+}

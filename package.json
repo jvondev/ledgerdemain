@@ -1,9 +1,14 @@
 {
   "name": "ledgerdemain",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "An open-source, AI-powered financial automation engine that orchestrates document ingestion, extraction, fraud compliance, e-signatures, payments, and ledger synchronization.",
   "type": "module",
   "private": false,
+  "files": [
+    "bin",
+    "lib",
+    "workflows"
+  ],
   "bin": {
     "ledgerdemain": "./bin/cli.js"
   },
